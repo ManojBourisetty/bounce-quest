@@ -100,12 +100,12 @@ export class Game {
     this.visibleWidth = 0;
 
     this.cacheDom();
+    this.worldsMeta = this.computeWorldsMeta();
     this.bindUI();
     this.resize();
     window.addEventListener('resize', () => this.resize());
     window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 200));
 
-    this.renderLevelSelect();
     this.updateCoinDisplay();
     this.showScreen('title');
 
@@ -118,6 +118,7 @@ export class Game {
     this.dom = {
       titleScreen: id('title-screen'),
       levelSelect: id('level-select'),
+      worldLevelsScreen: id('world-levels-screen'),
       characterScreen: id('character-screen'),
       hud: id('hud'),
       controls: id('controls'),
@@ -125,6 +126,8 @@ export class Game {
       completeScreen: id('complete-screen'),
       respawnFlash: id('respawn-flash'),
       rotateHint: id('rotate-hint'),
+      worldGrid: id('world-grid'),
+      worldLevelsTitle: id('world-levels-title'),
       levelGrid: id('level-grid'),
       characterGrid: id('character-grid'),
       starCount: id('star-count'),
@@ -186,13 +189,20 @@ export class Game {
 
     document.getElementById('play-btn').addEventListener('click', () => {
       a.click();
-      this.goToLevelSelect();
+      this.goToCurrentWorldLevels();
     });
 
     document.querySelectorAll('.back-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         a.click();
         this.goToTitle();
+      });
+    });
+
+    document.querySelectorAll('.world-back-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        a.click();
+        this.goToLevelSelect();
       });
     });
 
@@ -224,7 +234,7 @@ export class Game {
     });
     document.getElementById('pause-menu-btn').addEventListener('click', () => {
       a.click();
-      this.goToLevelSelect();
+      this.goToWorldLevels(this.level.world);
     });
 
     document.getElementById('complete-replay-btn').addEventListener('click', () => {
@@ -237,7 +247,7 @@ export class Game {
     });
     document.getElementById('complete-menu-btn').addEventListener('click', () => {
       a.click();
-      this.goToLevelSelect();
+      this.goToWorldLevels(this.level.world);
     });
   }
 
@@ -571,10 +581,29 @@ export class Game {
   }
 
   goToLevelSelect() {
-    this.renderLevelSelect();
+    this.renderWorldSelect();
     this.state = 'levelSelect';
     this.showScreen('levelSelect');
+    this.scrollToCurrentWorld();
+  }
+
+  // Jump straight to the level grid for the world the player is currently
+  // furthest into, so "Play" (and returning from a level) doesn't dump
+  // them at the world-select hub every time.
+  goToCurrentWorldLevels() {
+    const idx = Math.min(this.progress.unlocked, LEVELS.length - 1);
+    this.goToWorldLevels(this.worldForLevelIndex(idx).name);
+  }
+
+  goToWorldLevels(worldName) {
+    this.renderWorldLevels(worldName);
+    this.state = 'worldLevels';
+    this.showScreen('worldLevels');
     this.scrollToCurrentLevel();
+  }
+
+  worldForLevelIndex(idx) {
+    return this.worldsMeta.find((w) => idx >= w.startIndex && idx <= w.endIndex) || this.worldsMeta[0];
   }
 
   // Jump the level list straight to the furthest level the player has
@@ -583,6 +612,15 @@ export class Game {
   scrollToCurrentLevel() {
     const idx = Math.min(this.progress.unlocked, LEVELS.length - 1);
     const card = this.dom.levelGrid.querySelector(`[data-level-index="${idx}"]`);
+    if (card) card.scrollIntoView({ block: 'center' });
+  }
+
+  // Same idea, one level up: scroll the world hub to the world the player
+  // is currently furthest into.
+  scrollToCurrentWorld() {
+    const idx = Math.min(this.progress.unlocked, LEVELS.length - 1);
+    const world = this.worldForLevelIndex(idx);
+    const card = this.dom.worldGrid.querySelector(`[data-world-name="${world.name}"]`);
     if (card) card.scrollIntoView({ block: 'center' });
   }
 
@@ -597,6 +635,7 @@ export class Game {
     const d = this.dom;
     d.titleScreen.classList.toggle('hidden', name !== 'title');
     d.levelSelect.classList.toggle('hidden', name !== 'levelSelect');
+    d.worldLevelsScreen.classList.toggle('hidden', name !== 'worldLevels');
     d.characterScreen.classList.toggle('hidden', name !== 'characters');
     d.pauseScreen.classList.toggle('hidden', name !== 'paused');
     d.completeScreen.classList.toggle('hidden', name !== 'complete');
@@ -605,18 +644,68 @@ export class Game {
     d.controls.classList.toggle('hidden', name !== 'playing');
   }
 
-  renderLevelSelect() {
+  // Groups LEVELS into consecutive runs sharing the same `world` name, so
+  // the world-select hub and its navigation don't need any data beyond
+  // what levels.js already exports - adding more worlds later needs no
+  // changes here.
+  computeWorldsMeta() {
+    const meta = [];
+    let current = null;
+    LEVELS.forEach((lvl, i) => {
+      if (!current || current.name !== lvl.world) {
+        current = { name: lvl.world, theme: lvl.theme, startIndex: i, endIndex: i };
+        meta.push(current);
+      } else {
+        current.endIndex = i;
+      }
+    });
+    return meta;
+  }
+
+  renderWorldSelect() {
+    const grid = this.dom.worldGrid;
+    grid.innerHTML = '';
+    const currentIdx = Math.min(this.progress.unlocked, LEVELS.length - 1);
+    const currentWorldName = this.worldForLevelIndex(currentIdx).name;
+
+    this.worldsMeta.forEach((world) => {
+      const theme = THEMES[world.theme];
+      const locked = world.startIndex > this.progress.unlocked;
+      let cleared = 0;
+      for (let i = world.startIndex; i <= world.endIndex; i++) {
+        const data = this.progress.levels[i];
+        if (data && data.bestTime != null) cleared++;
+      }
+      const total = world.endIndex - world.startIndex + 1;
+
+      const card = document.createElement('button');
+      card.className = 'world-card'
+        + (locked ? ' locked' : '')
+        + (world.name === currentWorldName ? ' current' : '');
+      card.dataset.worldName = world.name;
+      card.style.background = `linear-gradient(160deg, ${theme.skyTop}, ${theme.groundBody})`;
+      card.innerHTML = `
+        <span class="world-card-name">${world.name}</span>
+        <span class="world-card-progress">${cleared}/${total} cleared</span>
+        ${locked ? '<span class="world-card-lock">\u{1F512}</span>' : ''}
+      `;
+      if (!locked) {
+        card.addEventListener('click', () => {
+          this.audio.click();
+          this.goToWorldLevels(world.name);
+        });
+      }
+      grid.appendChild(card);
+    });
+    this.updateCoinDisplay();
+  }
+
+  renderWorldLevels(worldName) {
+    this.dom.worldLevelsTitle.textContent = worldName;
     const grid = this.dom.levelGrid;
     grid.innerHTML = '';
-    let lastWorld = null;
     LEVELS.forEach((lvl, i) => {
-      if (lvl.world !== lastWorld) {
-        const header = document.createElement('div');
-        header.className = 'level-section-header';
-        header.textContent = lvl.world;
-        grid.appendChild(header);
-        lastWorld = lvl.world;
-      }
+      if (lvl.world !== worldName) return;
 
       const locked = i > this.progress.unlocked;
       const data = this.progress.levels[i] || { stars: 0, bestTime: null };

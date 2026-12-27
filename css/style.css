@@ -278,6 +278,7 @@ h2 {
 
 .panel-header h2 {
   margin-bottom: 0;
+  flex: 1;
 }
 
 .coin-badge {
@@ -307,6 +308,80 @@ h2 {
 /* ---------- Level select ---------- */
 .level-select-panel {
   width: min(560px, 92vw);
+}
+
+/* ---------- World select (hub) ---------- */
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+  max-height: 56vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 640px) {
+  .world-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.world-card {
+  position: relative;
+  border: none;
+  border-radius: 18px;
+  padding: 18px 10px 12px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  font-family: inherit;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: transform 0.08s ease;
+}
+
+.world-card:active {
+  transform: scale(0.97);
+}
+
+.world-card.locked {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+}
+
+.world-card-name {
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.world-card-progress {
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.world-card-lock {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 1rem;
+}
+
+.world-card.current::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
 }
 
 .level-grid {

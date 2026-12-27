@@ -52,23 +52,35 @@
       <h1 class="logo">Bounce Quest</h1>
       <p class="tagline">A squishy platforming adventure</p>
       <button id="play-btn" class="btn btn-primary">Play</button>
-      <p class="hint">Arrows to move &bull; JUMP to hop<br />200 levels &bull; bonus rounds &bull; 100% offline &#9992;&#65039;</p>
+      <p class="hint">Arrows to move &bull; JUMP to hop<br />500 levels &bull; bonus rounds &bull; 100% offline &#9992;&#65039;</p>
       <a class="privacy-link" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
     </div>
   </div>
 
-  <!-- Level select -->
+  <!-- World select (the hub: pick a world, then a level within it) -->
   <div id="level-select" class="overlay screen hidden">
     <div class="panel level-select-panel">
       <div class="panel-header">
-        <h2>Select Level</h2>
+        <h2>Select World</h2>
         <div class="coin-badge">&#129689; <span class="coin-count">0</span></div>
       </div>
-      <div id="level-grid" class="level-grid"></div>
+      <div id="world-grid" class="world-grid"></div>
       <div class="panel-actions">
         <button class="btn btn-secondary characters-btn">Characters</button>
         <button class="btn btn-secondary back-btn">Back</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Levels within one world -->
+  <div id="world-levels-screen" class="overlay screen hidden">
+    <div class="panel level-select-panel">
+      <div class="panel-header">
+        <button class="icon-btn world-back-btn" aria-label="Back to worlds">&#8592;</button>
+        <h2 id="world-levels-title">World</h2>
+        <div class="coin-badge">&#129689; <span class="coin-count">0</span></div>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
     </div>
   </div>
 
@@ -90,7 +102,7 @@
       <h2>Paused</h2>
       <button id="resume-btn" class="btn btn-primary">Resume</button>
       <button id="restart-btn" class="btn btn-secondary">Restart</button>
-      <button id="pause-menu-btn" class="btn btn-secondary">Level Select</button>
+      <button id="pause-menu-btn" class="btn btn-secondary">Worlds</button>
       <button class="music-btn btn btn-text" aria-label="Toggle music">&#127925; Music</button>
       <button class="mute-btn btn btn-text" aria-label="Toggle sound">&#128266; Sound</button>
     </div>
@@ -104,7 +116,7 @@
       <p id="complete-time" class="complete-time"></p>
       <button id="complete-next-btn" class="btn btn-primary">Next Level</button>
       <button id="complete-replay-btn" class="btn btn-secondary">Replay</button>
-      <button id="complete-menu-btn" class="btn btn-secondary">Level Select</button>
+      <button id="complete-menu-btn" class="btn btn-secondary">Worlds</button>
     </div>
   </div>
 

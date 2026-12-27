@@ -35,6 +35,7 @@ export class Player {
     this.targetSquashY = 1;
     this.legPhase = 0;
     this.tilt = 0;
+    this.breatheTimer = 0;
 
     this.blinkTimer = randRange(2, 4);
     this.blinking = false;
@@ -155,6 +156,7 @@ export class Player {
         this.blinkTimer = 0.12;
       }
     }
+    this.breatheTimer += dt;
   }
 
   idleTick(dt) {
@@ -168,6 +170,7 @@ export class Player {
         this.blinkTimer = 0.12;
       }
     }
+    this.breatheTimer += dt;
   }
 
   bounce(velocity) {
@@ -237,24 +240,42 @@ export class Player {
     ctx.save();
     ctx.translate(cx, this.y + this.h);
     ctx.rotate(this.tilt);
-    ctx.scale(this.squashX, this.squashY);
+    // A faint idle "breathing" pulse when standing still, so the character
+    // doesn't look frozen between jumps - fades out while airborne or moving.
+    const idling = this.grounded && Math.abs(this.vx) < 10 ? 1 : 0;
+    const breathe = 1 + Math.sin(this.breatheTimer * 2.2) * 0.018 * idling;
+    ctx.scale(this.squashX / breathe, this.squashY * breathe);
 
     const shape = this.palette.shape || 'bear';
 
     // Tail (drawn behind the body)
-    if (shape === 'fox') {
+    if (shape === 'fox' || shape === 'otter' || shape === 'dragon') {
       const tailSide = -this.facing;
+      const tailLen = shape === 'otter' ? 0.55 : shape === 'dragon' ? 0.95 : 0.75;
+      const tailW = shape === 'fox' ? 0.35 : 0.3;
       ctx.save();
       ctx.translate(tailSide * baseR * 0.95, -baseR * 0.5);
       ctx.rotate(tailSide * 0.35);
       ctx.fillStyle = this.palette.body;
       ctx.beginPath();
-      ctx.ellipse(0, 0, baseR * 0.35, baseR * 0.75, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, baseR * tailW, baseR * tailLen, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = this.palette.belly;
-      ctx.beginPath();
-      ctx.ellipse(0, baseR * 0.35, baseR * 0.24, baseR * 0.32, 0, 0, Math.PI * 2);
-      ctx.fill();
+      if (shape === 'dragon') {
+        ctx.fillStyle = this.palette.bodyShade;
+        ctx.beginPath();
+        ctx.moveTo(0, -baseR * tailLen * 0.9);
+        ctx.lineTo(baseR * 0.18, -baseR * tailLen * 0.55);
+        ctx.lineTo(0, -baseR * tailLen * 0.3);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        const bellyW = shape === 'fox' ? 0.24 : 0.2;
+        const bellyH = shape === 'fox' ? 0.32 : 0.28;
+        ctx.fillStyle = this.palette.belly;
+        ctx.beginPath();
+        ctx.ellipse(0, baseR * 0.35, baseR * bellyW, baseR * bellyH, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -362,6 +383,14 @@ export class Player {
       ctx.moveTo(eyeDir * 0.5 - beakW, -baseR * 1.02);
       ctx.lineTo(eyeDir * 0.5 + beakW, -baseR * 1.02);
       ctx.stroke();
+    } else if (shape === 'penguin') {
+      ctx.fillStyle = '#F0A030';
+      ctx.beginPath();
+      ctx.moveTo(eyeDir * 0.5 - baseR * 0.14, -baseR * 1.0);
+      ctx.lineTo(eyeDir * 0.5 + baseR * 0.14, -baseR * 1.0);
+      ctx.lineTo(eyeDir * 0.5, -baseR * 0.88);
+      ctx.closePath();
+      ctx.fill();
     } else {
       ctx.strokeStyle = '#8C5A42';
       ctx.lineWidth = Math.max(1.5, baseR * 0.07);
@@ -468,6 +497,25 @@ export class Player {
           ctx.fillStyle = p.belly;
           ctx.beginPath();
           ctx.ellipse(side * baseR * 1.05, -baseR * 1.35, baseR * 0.20, baseR * 0.24, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      case 'otter':
+        for (const side of [-1, 1]) {
+          ctx.fillStyle = p.body;
+          ctx.beginPath();
+          ctx.ellipse(side * baseR * 0.55, -baseR * 1.68, baseR * 0.20, baseR * 0.20, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      case 'dragon':
+        for (const side of [-1, 1]) {
+          ctx.fillStyle = p.bodyShade;
+          ctx.beginPath();
+          ctx.moveTo(side * baseR * 0.18, -baseR * 1.6);
+          ctx.lineTo(side * baseR * 0.38, -baseR * 2.3);
+          ctx.lineTo(side * baseR * 0.5, -baseR * 1.52);
+          ctx.closePath();
           ctx.fill();
         }
         break;

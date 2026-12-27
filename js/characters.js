@@ -49,4 +49,28 @@ export const CHARACTERS = [
     cost: 160,
     palette: { body: '#7A6CB0', bodyLight: '#A89AD9', bodyShade: '#5C4E96', belly: '#E8E0FB', cheek: '#C9B8F5', foot: '#5C4E96', shape: 'koala' },
   },
+  {
+    id: 'waddles',
+    name: 'Waddles',
+    cost: 200,
+    palette: { body: '#3C4A5C', bodyLight: '#5C6E86', bodyShade: '#242E3A', belly: '#FFFFFF', cheek: '#FBD0D6', foot: '#F0A030', shape: 'penguin' },
+  },
+  {
+    id: 'ming',
+    name: 'Ming',
+    cost: 240,
+    palette: { body: '#FFFFFF', bodyLight: '#FFFFFF', bodyShade: '#2A2A2A', belly: '#FFFFFF', cheek: '#F5B9AE', foot: '#2A2A2A', shape: 'bear' },
+  },
+  {
+    id: 'otto',
+    name: 'Otto',
+    cost: 280,
+    palette: { body: '#A8785C', bodyLight: '#D0A684', bodyShade: '#7C543C', belly: '#F0DCC4', cheek: '#E8B8A0', foot: '#7C543C', shape: 'otter' },
+  },
+  {
+    id: 'blaze',
+    name: 'Blaze',
+    cost: 320,
+    palette: { body: '#6EB85C', bodyLight: '#9CD98A', bodyShade: '#4A8C3C', belly: '#E8FBD0', cheek: '#C0E8A8', foot: '#4A8C3C', shape: 'dragon' },
+  },
 ];

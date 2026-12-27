@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bounce-quest-v19';
+const CACHE_NAME = 'bounce-quest-v20';
 const ASSETS = [
   './',
   './index.html',

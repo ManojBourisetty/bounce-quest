@@ -451,6 +451,51 @@ const EXPANSION_WORLDS = [
 // expansion worlds ramp up to by their very last level.
 const EXPANSION_EXTRA_DIFFICULTY = 0.3;
 
+// 300 more levels across 36 new worlds - the third tier of the campaign.
+// Difficulty keeps climbing past where the first expansion left off.
+const EXPANSION2_WORLDS = [
+  { theme: 'orchard', displayName: 'Orchard', names: ['Apple Row', 'Cider Lane', 'Blossom Walk', 'Honeycomb Hollow', 'Beehive Bend', 'Harvest Alley', 'Orchard Gate', 'Orchard Summit'] },
+  { theme: 'vineyard', displayName: 'Vineyard', names: ['Grapevine Row', 'Trellis Trail', 'Vintner\u2019s Path', 'Barrel Bend', 'Sunlit Slopes', 'Cellar Steps', 'Vineyard Ridge', 'Vineyard Summit'] },
+  { theme: 'windmill', displayName: 'Windmill Fields', names: ['Tulip Row', 'Windmill Walk', 'Canal Crossing', 'Clog Lane', 'Pinwheel Path', 'Breezy Bend', 'Millstone Mile', 'Dutch Garden', 'Windmill Summit'] },
+  { theme: 'lighthouse', displayName: 'Lighthouse Coast', names: ['Rocky Shoals', 'Foghorn Point', 'Tide Line', 'Beacon Bluff', 'Stormy Ledge', 'Gull Rock', 'Harbor Walk', 'Lighthouse Summit'] },
+  { theme: 'trainyard', displayName: 'Train Yard', names: ['Boxcar Row', 'Switchyard Trail', 'Signal Lane', 'Coal Bin Alley', 'Trestle Crossing', 'Caboose Court', 'Rail Spur', 'Train Yard Summit'] },
+  { theme: 'circus', displayName: 'Circus Big Top', names: ['Tightrope Row', 'Juggler\u2019s Lane', 'Big Top Walk', 'Clown Alley', 'Trapeze Trail', 'Sideshow Court', 'Sawdust Ring', 'Spotlight Steps', 'Circus Summit'] },
+  { theme: 'library', displayName: 'Library Stacks', names: ['Bookworm Row', 'Paperback Path', 'Index Alley', 'Reading Nook', 'Archive Aisle', 'Bindery Bend', 'Quiet Corner', 'Library Summit'] },
+  { theme: 'clockwork', displayName: 'Clockwork City', names: ['Gear Street', 'Cog Alley', 'Pendulum Lane', 'Spring Row', 'Brass Bend', 'Clockface Court', 'Tickwork Trail', 'Clockwork Summit'] },
+  { theme: 'gingerbread', displayName: 'Gingerbread Village', names: ['Icing Lane', 'Candy Roof Row', 'Gumdrop Path', 'Frosted Alley', 'Peppermint Porch', 'Sugarplum Street', 'Cocoa Court', 'Marzipan Mile', 'Gingerbread Summit'] },
+  { theme: 'pirate', displayName: 'Pirate Cove', names: ['Plank Walk', 'Treasure Trail', 'Cannon Row', 'Driftwood Dock', 'Skull Point', 'Cutlass Cove', 'Anchor Alley', 'Pirate Summit'] },
+  { theme: 'savanna', displayName: 'Savanna', names: ['Acacia Row', 'Tall Grass Trail', 'Watering Hole Walk', 'Dusty Plain', 'Herd Path', 'Golden Savanna', 'Baobab Bend', 'Savanna Summit'] },
+  { theme: 'mistyfalls', displayName: 'Misty Falls', names: ['Waterfall Walk', 'Rapids Row', 'Mossy Bank', 'Rainbow Mist', 'Fern Trail', 'Cascade Court', 'Spray Steps', 'Hidden Grotto', 'Misty Summit'] },
+  { theme: 'crystalspires', displayName: 'Crystal Spires', names: ['Prism Path', 'Shard Row', 'Glimmer Walk', 'Facet Lane', 'Spire Steps', 'Sunray Bend', 'Crystal Court', 'Crystal Summit'] },
+  { theme: 'obsidian', displayName: 'Obsidian Flats', names: ['Cracked Plain', 'Ashen Row', 'Glass Trail', 'Ember Crack', 'Smoldering Mile', 'Cinder Walk', 'Scorched Court', 'Obsidian Summit'] },
+  { theme: 'tundra', displayName: 'Tundra', names: ['Frostbite Row', 'Ice Sheet Walk', 'Permafrost Path', 'Snowdrift Lane', 'Polar Trail', 'Glacial Bend', 'Aurora Flats', 'Frozen Court', 'Tundra Summit'] },
+  { theme: 'mushroom', displayName: 'Mushroom Grove', names: ['Toadstool Row', 'Spore Trail', 'Fungal Walk', 'Mossy Cap Lane', 'Dew Drop Path', 'Woodland Ring', 'Pixie Court', 'Mushroom Summit'] },
+  { theme: 'bamboo', displayName: 'Bamboo Grove', names: ['Bamboo Row', 'Panda Path', 'Stalk Alley', 'Green Grove Walk', 'Rustling Row', 'Jade Trail', 'Grove Court', 'Bamboo Summit'] },
+  { theme: 'blossom', displayName: 'Cherry Blossom Garden', names: ['Petal Path', 'Sakura Row', 'Blossom Bridge', 'Pink Grove Walk', 'Spring Breeze Lane', 'Garden Court', 'Lantern Walk', 'Teahouse Trail', 'Blossom Summit'] },
+  { theme: 'nightmarket', displayName: 'Night Market', names: ['Lantern Row', 'Stall Alley', 'Noodle Lane', 'Market Walk', 'Neon Court', 'Midnight Mile', 'Street Food Path', 'Night Market Summit'] },
+  { theme: 'orbit', displayName: 'Orbit Station', names: ['Airlock Row', 'Docking Bay', 'Module Walk', 'Solar Panel Path', 'Zero-G Lane', 'Porthole Court', 'Starview Deck', 'Orbit Summit'] },
+  { theme: 'spooky', displayName: 'Spooky Hollow', names: ['Cobweb Row', 'Pumpkin Patch Path', 'Creaky Lane', 'Moonlit Walk', 'Ghostly Grove', 'Whispering Hollow', 'Bat Alley', 'Haunted Court', 'Spooky Summit'] },
+  { theme: 'toytrain', displayName: 'Toy Train Set', names: ['Track Row', 'Caboose Walk', 'Tin Soldier Lane', 'Windup Path', 'Model Bridge', 'Toy Yard Court', 'Station Row', 'Toy Train Summit'] },
+  { theme: 'arcade', displayName: 'Arcade World', names: ['Pixel Row', 'High Score Lane', 'Joystick Walk', 'Token Alley', 'Neon Court', 'Game Over Gauntlet', 'Bonus Round Bend', 'Arcade Summit'] },
+  { theme: 'music', displayName: 'Music Studio', names: ['Melody Row', 'Piano Key Path', 'Drumbeat Lane', 'Chorus Walk', 'Harmony Court', 'Rhythm Trail', 'Soundcheck Steps', 'Encore Alley', 'Music Summit'] },
+  { theme: 'gallery', displayName: 'Art Gallery', names: ['Canvas Row', 'Palette Path', 'Easel Walk', 'Sculpture Lane', 'Gallery Court', 'Mural Mile', 'Brushstroke Bend', 'Gallery Summit'] },
+  { theme: 'lab', displayName: 'Science Lab', names: ['Beaker Row', 'Bubbling Path', 'Circuit Walk', 'Petri Lane', 'Lab Bench Court', 'Formula Trail', 'Spark Steps', 'Lab Summit'] },
+  { theme: 'dino', displayName: 'Dino Valley', names: ['Fossil Row', 'Fern Gully Path', 'Egg Nest Lane', 'Footprint Walk', 'Jurassic Court', 'Valley Ridge', 'Raptor Run', 'Herd Trail', 'Dino Summit'] },
+  { theme: 'butterfly', displayName: 'Butterfly Garden', names: ['Petal Row', 'Flutterby Path', 'Nectar Lane', 'Garden Walk', 'Chrysalis Court', 'Wing Trail', 'Meadow Bend', 'Butterfly Summit'] },
+  { theme: 'waterpark', displayName: 'Waterpark', names: ['Slide Row', 'Splash Path', 'Wave Pool Walk', 'Inflatable Lane', 'Lazy River Court', 'Diving Deck', 'Sprinkler Steps', 'Waterpark Summit'] },
+  { theme: 'ski', displayName: 'Ski Resort', names: ['Chairlift Row', 'Powder Path', 'Slalom Lane', 'Lodge Walk', 'Mogul Court', 'Snowbank Bend', 'Alpine Run', 'Summit Lodge', 'Ski Resort Summit'] },
+  { theme: 'farm', displayName: 'Harvest Farm', names: ['Haystack Row', 'Sunflower Path', 'Barnyard Lane', 'Pumpkin Walk', 'Silo Court', 'Cornfield Bend', 'Pasture Trail', 'Farm Summit'] },
+  { theme: 'stardust', displayName: 'Stardust Valley', names: ['Comet Row', 'Meteor Path', 'Nebula Lane', 'Starlight Walk', 'Cosmic Court', 'Galaxy Bend', 'Moonbeam Trail', 'Stardust Summit'] },
+  { theme: 'geode', displayName: 'Geode Grotto', names: ['Gem Row', 'Amethyst Path', 'Quartz Lane', 'Sparkle Walk', 'Mineral Court', 'Cavern Bend', 'Crystal Pool', 'Glittering Trail', 'Geode Summit'] },
+  { theme: 'origami', displayName: 'Origami Garden', names: ['Paper Crane Row', 'Fold Path', 'Petal Lane', 'Square Walk', 'Garden Court', 'Pleat Bend', 'Diamond Trail', 'Origami Summit'] },
+  { theme: 'rainbow', displayName: 'Rainbow Falls', names: ['Prism Row', 'Cascade Path', 'Color Lane', 'Rainbow Walk', 'Mist Court', 'Spectrum Bend', 'Falls Trail', 'Rainbow Summit'] },
+  { theme: 'celebration', displayName: 'Celebration Summit', names: ['Parade Row', 'Confetti Path', 'Fanfare Lane', 'Banner Walk', 'Fireworks Court', 'Victory Bend', 'Encore Trail', 'Finale Steps', 'Grand Celebration'] },
+];
+
+// How much further past the first expansion's ceiling this third tier
+// ramps up to by its very last level (level 500).
+const EXPANSION2_EXTRA_DIFFICULTY = 0.3;
+
 export const LEVELS = [];
 {
   // The original 100 levels: t computed exactly as it always was, so their
@@ -475,6 +520,20 @@ export const LEVELS = [];
       LEVELS.push(generateLevel(id, world.theme, name, world.displayName, t));
       id++;
       expansionIndex++;
+    }
+  }
+
+  // The 300 third-tier levels: difficulty keeps climbing past the second
+  // tier's ceiling (1 + EXPANSION_EXTRA_DIFFICULTY) up through level 500.
+  const expansion2Total = EXPANSION2_WORLDS.reduce((sum, w) => sum + w.names.length, 0);
+  const tier2Ceiling = 1 + EXPANSION_EXTRA_DIFFICULTY;
+  let expansion2Index = 0;
+  for (const world of EXPANSION2_WORLDS) {
+    for (const name of world.names) {
+      const t = tier2Ceiling + (expansion2Index / (expansion2Total - 1)) * EXPANSION2_EXTRA_DIFFICULTY;
+      LEVELS.push(generateLevel(id, world.theme, name, world.displayName, t));
+      id++;
+      expansion2Index++;
     }
   }
 }
@@ -559,6 +618,36 @@ const BONUS_DEFS = [
   { afterMainId: 179, theme: 'firefly', name: 'Firefly Bonus Round' },
   { afterMainId: 189, theme: 'rooftop', name: 'Rooftop Bonus Round' },
   { afterMainId: 199, theme: 'factory', name: 'Factory Bonus Round' },
+  { afterMainId: 209, theme: 'vineyard', name: 'Vineyard Bonus Round' },
+  { afterMainId: 219, theme: 'windmill', name: 'Windmill Bonus Round' },
+  { afterMainId: 229, theme: 'lighthouse', name: 'Lighthouse Bonus Round' },
+  { afterMainId: 239, theme: 'trainyard', name: 'Train Yard Bonus Round' },
+  { afterMainId: 249, theme: 'circus', name: 'Circus Bonus Round' },
+  { afterMainId: 259, theme: 'clockwork', name: 'Clockwork Bonus Round' },
+  { afterMainId: 269, theme: 'gingerbread', name: 'Gingerbread Bonus Round' },
+  { afterMainId: 279, theme: 'pirate', name: 'Pirate Bonus Round' },
+  { afterMainId: 289, theme: 'savanna', name: 'Savanna Bonus Round' },
+  { afterMainId: 299, theme: 'mistyfalls', name: 'Misty Falls Bonus Round' },
+  { afterMainId: 309, theme: 'obsidian', name: 'Obsidian Bonus Round' },
+  { afterMainId: 319, theme: 'tundra', name: 'Tundra Bonus Round' },
+  { afterMainId: 329, theme: 'mushroom', name: 'Mushroom Bonus Round' },
+  { afterMainId: 339, theme: 'bamboo', name: 'Bamboo Bonus Round' },
+  { afterMainId: 349, theme: 'blossom', name: 'Blossom Bonus Round' },
+  { afterMainId: 359, theme: 'orbit', name: 'Orbit Bonus Round' },
+  { afterMainId: 369, theme: 'spooky', name: 'Spooky Bonus Round' },
+  { afterMainId: 379, theme: 'toytrain', name: 'Toy Train Bonus Round' },
+  { afterMainId: 389, theme: 'arcade', name: 'Arcade Bonus Round' },
+  { afterMainId: 399, theme: 'music', name: 'Music Bonus Round' },
+  { afterMainId: 409, theme: 'lab', name: 'Lab Bonus Round' },
+  { afterMainId: 419, theme: 'dino', name: 'Dino Bonus Round' },
+  { afterMainId: 429, theme: 'butterfly', name: 'Butterfly Bonus Round' },
+  { afterMainId: 439, theme: 'waterpark', name: 'Waterpark Bonus Round' },
+  { afterMainId: 449, theme: 'ski', name: 'Ski Bonus Round' },
+  { afterMainId: 459, theme: 'stardust', name: 'Stardust Bonus Round' },
+  { afterMainId: 469, theme: 'geode', name: 'Geode Bonus Round' },
+  { afterMainId: 479, theme: 'origami', name: 'Origami Bonus Round' },
+  { afterMainId: 489, theme: 'rainbow', name: 'Rainbow Bonus Round' },
+  { afterMainId: 499, theme: 'celebration', name: 'Celebration Bonus Round' },
 ];
 
 export const BONUS_LEVELS = BONUS_DEFS.map((def, i) => ({
@@ -714,5 +803,223 @@ export const THEMES = {
     groundTop: '#8C9CAA', groundBody: '#5C6C7A',
     accent: '#E8955C', accent2: '#6EC9D9',
     decor: 'factory',
+  },
+
+  // Third-tier expansion worlds (levels 201-500).
+  orchard: {
+    skyTop: '#D9EAC2', skyBottom: '#F5FBEA',
+    groundTop: '#A8C97F', groundBody: '#8C6A4E',
+    accent: '#E8703D', accent2: '#8FBF6A',
+    decor: 'orchard',
+  },
+  vineyard: {
+    skyTop: '#E8D9F0', skyBottom: '#FBF5FC',
+    groundTop: '#8FA85C', groundBody: '#6E4A6E',
+    accent: '#D9A03D', accent2: '#8C5A8C',
+    decor: 'vineyard',
+  },
+  windmill: {
+    skyTop: '#BFE0F0', skyBottom: '#F0FAFF',
+    groundTop: '#9EC97A', groundBody: '#C9A866',
+    accent: '#F0C955', accent2: '#E85C6E',
+    decor: 'windmill',
+  },
+  lighthouse: {
+    skyTop: '#A8C9D9', skyBottom: '#EAF4F8',
+    groundTop: '#9CA8A0', groundBody: '#5C6C66',
+    accent: '#F0DDB8', accent2: '#4A6E8C',
+    decor: 'lighthouse',
+  },
+  trainyard: {
+    skyTop: '#D9D2C2', skyBottom: '#F5F1E8',
+    groundTop: '#9C8C7C', groundBody: '#5C5248',
+    accent: '#D97A3D', accent2: '#6E8C9C',
+    decor: 'trainyard',
+  },
+  circus: {
+    skyTop: '#F5D6A8', skyBottom: '#FBEFD6',
+    groundTop: '#E0607A', groundBody: '#A83C5C',
+    accent: '#E85C6E', accent2: '#F0D955',
+    decor: 'circus',
+  },
+  library: {
+    skyTop: '#E0D2B8', skyBottom: '#F5EEDD',
+    groundTop: '#B89A6E', groundBody: '#8C6A42',
+    accent: '#E85C5C', accent2: '#D9A85C',
+    decor: 'library',
+  },
+  clockwork: {
+    skyTop: '#D9C9A8', skyBottom: '#F0E8D0',
+    groundTop: '#9C8258', groundBody: '#5C4A32',
+    accent: '#E85C5C', accent2: '#E8C96E',
+    decor: 'clockwork',
+  },
+  gingerbread: {
+    skyTop: '#F0C9A0', skyBottom: '#FBE8D0',
+    groundTop: '#C98A5C', groundBody: '#8C5A3C',
+    accent: '#E85C5C', accent2: '#F0F0F0',
+    decor: 'gingerbread',
+  },
+  pirate: {
+    skyTop: '#A8C9D0', skyBottom: '#EAF5F5',
+    groundTop: '#D9C98A', groundBody: '#8C7A5C',
+    accent: '#E8955C', accent2: '#3C5C6E',
+    decor: 'pirate',
+  },
+  savanna: {
+    skyTop: '#F0D9A0', skyBottom: '#FBF0D0',
+    groundTop: '#D9B86E', groundBody: '#9C7A4A',
+    accent: '#E87A3D', accent2: '#6E8C4A',
+    decor: 'savanna',
+  },
+  mistyfalls: {
+    skyTop: '#B8D9D0', skyBottom: '#EAF5F0',
+    groundTop: '#7A9C7A', groundBody: '#4A6E4A',
+    accent: '#F0DDB8', accent2: '#5CAFC9',
+    decor: 'mistyfalls',
+  },
+  crystalspires: {
+    skyTop: '#C9D9F0', skyBottom: '#EEF4FF',
+    groundTop: '#A8A8C9', groundBody: '#6E6E9C',
+    accent: '#F0C955', accent2: '#B88CF0',
+    decor: 'crystalspires',
+  },
+  obsidian: {
+    skyTop: '#8C7A78', skyBottom: '#D9C9C5',
+    groundTop: '#4A3C3A', groundBody: '#2A2222',
+    accent: '#E85C3D', accent2: '#9C8C8A',
+    decor: 'obsidian',
+  },
+  tundra: {
+    skyTop: '#BFE0EE', skyBottom: '#EFF8FD',
+    groundTop: '#E8F0F5', groundBody: '#A8C0CE',
+    accent: '#F0DDB8', accent2: '#6EB8E8',
+    decor: 'tundra',
+  },
+  mushroom: {
+    skyTop: '#C9E0C0', skyBottom: '#EEF8E8',
+    groundTop: '#7A8C5C', groundBody: '#4A5C3A',
+    accent: '#E85C5C', accent2: '#F0F0E0',
+    decor: 'mushroom',
+  },
+  bamboo: {
+    skyTop: '#C0E8D0', skyBottom: '#EEFAF2',
+    groundTop: '#6E9C5C', groundBody: '#4A6E3A',
+    accent: '#F0DDB8', accent2: '#2A6E4A',
+    decor: 'bamboo',
+  },
+  blossom: {
+    skyTop: '#F5D9E8', skyBottom: '#FBEFF5',
+    groundTop: '#D98CA8', groundBody: '#8C5C6E',
+    accent: '#F0D955', accent2: '#F0A8C0',
+    decor: 'blossom',
+  },
+  nightmarket: {
+    skyTop: '#3C3C5C', skyBottom: '#6E6C8C',
+    groundTop: '#7A6C8C', groundBody: '#4A3C5C',
+    accent: '#F0A83D', accent2: '#E85C6E',
+    decor: 'nightmarket',
+  },
+  orbit: {
+    skyTop: '#1A1A3A', skyBottom: '#3C3C6E',
+    groundTop: '#9CA8C9', groundBody: '#5C6894',
+    accent: '#6EDCE8', accent2: '#F0D955',
+    decor: 'orbit',
+  },
+  spooky: {
+    skyTop: '#4A3C5C', skyBottom: '#7A6C8C',
+    groundTop: '#5C6E5C', groundBody: '#3A4A3A',
+    accent: '#E89C3D', accent2: '#B88CE8',
+    decor: 'spooky',
+  },
+  toytrain: {
+    skyTop: '#D9E8F5', skyBottom: '#F5FAFF',
+    groundTop: '#E8955C', groundBody: '#9C5C2E',
+    accent: '#E85C7A', accent2: '#5C9CD9',
+    decor: 'toytrain',
+  },
+  arcade: {
+    skyTop: '#2A2A4A', skyBottom: '#5C4A7C',
+    groundTop: '#6E3C9C', groundBody: '#3A2058',
+    accent: '#F0D955', accent2: '#6EDCE8',
+    decor: 'arcade',
+  },
+  music: {
+    skyTop: '#E8D0E8', skyBottom: '#FBF0FB',
+    groundTop: '#5C3C5C', groundBody: '#3A2438',
+    accent: '#F0A8C0', accent2: '#8CC9E8',
+    decor: 'music',
+  },
+  gallery: {
+    skyTop: '#F0EEE0', skyBottom: '#FBFAF0',
+    groundTop: '#D9B86E', groundBody: '#8C6A42',
+    accent: '#E85C6E', accent2: '#5C9CD9',
+    decor: 'gallery',
+  },
+  lab: {
+    skyTop: '#C9E8E0', skyBottom: '#EEFAF8',
+    groundTop: '#8CA8A0', groundBody: '#5C7A72',
+    accent: '#8CF0C9', accent2: '#E85C5C',
+    decor: 'lab',
+  },
+  dino: {
+    skyTop: '#D0E8A8', skyBottom: '#F0FAE0',
+    groundTop: '#8C9C5C', groundBody: '#6E7A42',
+    accent: '#E8955C', accent2: '#5C8C4A',
+    decor: 'dino',
+  },
+  butterfly: {
+    skyTop: '#E8D0F0', skyBottom: '#FBF0FC',
+    groundTop: '#A8C97F', groundBody: '#7A9C5C',
+    accent: '#F0D955', accent2: '#F0A8C0',
+    decor: 'butterfly',
+  },
+  waterpark: {
+    skyTop: '#8CD9E8', skyBottom: '#D0F5FA',
+    groundTop: '#F0DDA0', groundBody: '#D9B86E',
+    accent: '#FF9F6B', accent2: '#5CC9D9',
+    decor: 'waterpark',
+  },
+  ski: {
+    skyTop: '#D9EAF5', skyBottom: '#F5FAFF',
+    groundTop: '#FFFFFF', groundBody: '#A8C0D0',
+    accent: '#E85C5C', accent2: '#5C9CD9',
+    decor: 'ski',
+  },
+  farm: {
+    skyTop: '#D0E8F0', skyBottom: '#F5FBFD',
+    groundTop: '#D9C06E', groundBody: '#8C6A3A',
+    accent: '#E8955C', accent2: '#8CA85C',
+    decor: 'farm',
+  },
+  stardust: {
+    skyTop: '#2A2A5C', skyBottom: '#5C4A8C',
+    groundTop: '#8C7AB8', groundBody: '#5C4A7C',
+    accent: '#F0D955', accent2: '#8CE8DC',
+    decor: 'stardust',
+  },
+  geode: {
+    skyTop: '#C9C0E8', skyBottom: '#EEEAFB',
+    groundTop: '#8C7AA8', groundBody: '#5C4A78',
+    accent: '#F0D955', accent2: '#D98CF0',
+    decor: 'geode',
+  },
+  origami: {
+    skyTop: '#F5E0D0', skyBottom: '#FBF4EC',
+    groundTop: '#E89C7A', groundBody: '#9C5C42',
+    accent: '#5C9CD9', accent2: '#E85C6E',
+    decor: 'origami',
+  },
+  rainbow: {
+    skyTop: '#C9E8F0', skyBottom: '#F0FBFD',
+    groundTop: '#8CA8D9', groundBody: '#5C7A9C',
+    accent: '#E85C5C', accent2: '#F0D955',
+    decor: 'rainbow',
+  },
+  celebration: {
+    skyTop: '#2A2A5C', skyBottom: '#6E4A9C',
+    groundTop: '#E85C7A', groundBody: '#9C3C5C',
+    accent: '#F0D955', accent2: '#5CDCE8',
+    decor: 'celebration',
   },
 };
