@@ -33,7 +33,12 @@ function loadProgress() {
         const unlockedCharacters = Array.isArray(data.unlockedCharacters) && data.unlockedCharacters.length
           ? data.unlockedCharacters.filter((id) => CHARACTERS.some((c) => c.id === id))
           : [];
-        if (!unlockedCharacters.includes(CHARACTERS[0].id)) unlockedCharacters.push(CHARACTERS[0].id);
+        // Every free character (cost 0) is always available, not just the
+        // very first one in the list - e.g. both the realistic and classic
+        // starter looks.
+        for (const ch of CHARACTERS) {
+          if (ch.cost === 0 && !unlockedCharacters.includes(ch.id)) unlockedCharacters.push(ch.id);
+        }
         const selectedCharacter = unlockedCharacters.includes(data.selectedCharacter)
           ? data.selectedCharacter
           : CHARACTERS[0].id;
@@ -49,7 +54,7 @@ function loadProgress() {
     levels: LEVELS.map(() => ({ stars: 0, bestTime: null })),
     bonusLevels: BONUS_LEVELS.map(() => ({ stars: 0 })),
     coins: 0,
-    unlockedCharacters: [CHARACTERS[0].id],
+    unlockedCharacters: CHARACTERS.filter((ch) => ch.cost === 0).map((ch) => ch.id),
     selectedCharacter: CHARACTERS[0].id,
   };
 }
@@ -754,7 +759,17 @@ export class Game {
   renderCharacterGrid() {
     const grid = this.dom.characterGrid;
     grid.innerHTML = '';
+    let lastGroup = null;
     CHARACTERS.forEach((ch) => {
+      const group = ch.palette.img ? 'Realistic' : 'Classic';
+      if (group !== lastGroup) {
+        const header = document.createElement('div');
+        header.className = 'level-section-header';
+        header.textContent = group;
+        grid.appendChild(header);
+        lastGroup = group;
+      }
+
       const unlocked = this.progress.unlockedCharacters.includes(ch.id);
       const selected = this.progress.selectedCharacter === ch.id;
       const card = document.createElement('button');
@@ -771,9 +786,11 @@ export class Game {
       const canvas = card.querySelector('canvas');
       const preview = new Player(14, 14, ch.palette);
       preview.render(canvas.getContext('2d'));
-      const img = getCharacterImage(ch.palette.img);
-      if (!img.complete) {
-        img.addEventListener('load', () => preview.render(canvas.getContext('2d')), { once: true });
+      if (ch.palette.img) {
+        const img = getCharacterImage(ch.palette.img);
+        if (!img.complete) {
+          img.addEventListener('load', () => preview.render(canvas.getContext('2d')), { once: true });
+        }
       }
 
       card.addEventListener('click', () => {
