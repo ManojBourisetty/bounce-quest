@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bounce-quest-v20';
+const CACHE_NAME = 'bounce-quest-v21';
 const ASSETS = [
   './',
   './index.html',
@@ -21,6 +21,18 @@ const ASSETS = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/maskable-512.png',
+  './icons/characters/pip.webp',
+  './icons/characters/mochi.webp',
+  './icons/characters/sage.webp',
+  './icons/characters/bubbles.webp',
+  './icons/characters/sunny.webp',
+  './icons/characters/plum.webp',
+  './icons/characters/coral.webp',
+  './icons/characters/luna.webp',
+  './icons/characters/waddles.webp',
+  './icons/characters/ming.webp',
+  './icons/characters/otto.webp',
+  './icons/characters/blaze.webp',
 ];
 
 self.addEventListener('install', (event) => {

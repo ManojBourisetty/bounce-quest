@@ -1,7 +1,7 @@
 import { WORLD_HEIGHT, SPRING_VELOCITY, CAMERA_LERP } from './constants.js';
 import { LEVELS, BONUS_LEVELS, THEMES } from './levels.js';
 import { CHARACTERS } from './characters.js';
-import { Player } from './player.js';
+import { Player, getCharacterImage } from './player.js';
 import { ParticleSystem } from './particles.js';
 import { InputManager } from './input.js';
 import { AudioManager } from './audio.js';
@@ -771,6 +771,10 @@ export class Game {
       const canvas = card.querySelector('canvas');
       const preview = new Player(14, 14, ch.palette);
       preview.render(canvas.getContext('2d'));
+      const img = getCharacterImage(ch.palette.img);
+      if (!img.complete) {
+        img.addEventListener('load', () => preview.render(canvas.getContext('2d')), { once: true });
+      }
 
       card.addEventListener('click', () => {
         if (selected) return;
